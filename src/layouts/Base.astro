@@ -1,0 +1,66 @@
+---
+import '../styles/global.css';
+
+interface NavLink {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  title: string;
+  description?: string;
+  icon?: string;
+  brand?: { label: string; href: string; logo?: string };
+  nav?: NavLink[];
+  footerNote?: string;
+}
+
+const {
+  title,
+  description,
+  icon = '/favicon.svg',
+  brand = { label: 'PsySolix', href: '/' },
+  nav = [{ label: 'GitHub', href: 'https://github.com/PsySolix' }],
+  footerNote = `© ${new Date().getFullYear()} PsySolix`,
+} = Astro.props;
+
+const stripExt = (path: string) => path.replace(/\.html$/, '');
+const current = stripExt(Astro.url.pathname);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="icon" href={icon} type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="site-header wrap">
+      <a class="brand" href={brand.href}>
+        {brand.logo ? <img src={brand.logo} alt="" /> : <span class="brand-mark" aria-hidden="true" />}
+        {brand.label}
+      </a>
+      <nav>
+        {nav.map((link) => (
+          <a href={link.href} aria-current={stripExt(link.href) === current ? 'page' : undefined}>
+            {link.label}
+          </a>
+        ))}
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <slot />
+    </main>
+
+    <footer class="site-footer wrap">
+      <span>{footerNote}</span>
+      <nav>
+        {nav.map((link) => <a href={link.href}>{link.label}</a>)}
+      </nav>
+    </footer>
+  </body>
+</html>
