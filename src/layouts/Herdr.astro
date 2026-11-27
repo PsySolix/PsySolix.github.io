@@ -1,0 +1,26 @@
+---
+import Base from './Base.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+const logo = '/herdr-yt-music/logo.svg';
+---
+
+<Base
+  title={title}
+  description={description}
+  icon={logo}
+  brand={{ label: 'YT Music for Herdr', href: '/herdr-yt-music/', logo }}
+  nav={[
+    { label: 'Privacy', href: '/herdr-yt-music/privacy.html' },
+    { label: 'Terms', href: '/herdr-yt-music/terms.html' },
+    { label: 'All projects', href: '/' },
+  ]}
+  footerNote="YouTube and YouTube Music are trademarks of Google LLC."
+>
+  <slot />
+</Base>

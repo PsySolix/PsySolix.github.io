@@ -1,31 +1,13 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Privacy policy · YT Music for Herdr</title>
-  <meta name="theme-color" content="#0b0b10">
-  <link rel="icon" href="/herdr-yt-music/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/style.css">
-</head>
-<body>
-<header class="topbar">
-  <div class="wrap">
-    <a class="mark" href="/herdr-yt-music/"><img src="/herdr-yt-music/logo.svg" alt="">YT Music for Herdr</a>
-    <nav class="topnav">
-      <a href="/herdr-yt-music/privacy.html" aria-current="page">Privacy</a>
-      <a href="/herdr-yt-music/terms.html">Terms</a>
-      <a class="hide-sm" href="/">All projects</a>
-    </nav>
-  </div>
-</header>
+---
+import Herdr from '../../layouts/Herdr.astro';
+---
 
-<main class="wrap">
+<Herdr title="Privacy policy · YT Music for Herdr">
   <article class="doc">
     <h1>Privacy policy</h1>
     <p class="meta">YT Music for Herdr · Effective 27 November 2026</p>
 
-    <div class="card summary">
+    <div class="summary">
       <p><strong>In short:</strong> the app runs on your own computer and talks only to Google and YouTube. Nothing is
         sent to us or anyone else, there are no analytics, and your sign-in stays in your computer's keychain.</p>
     </div>
@@ -92,17 +74,4 @@
     <h2>Contact</h2>
     <p>Questions about this policy: <a href="https://github.com/PsySolix">github.com/PsySolix</a>.</p>
   </article>
-</main>
-
-<footer class="footer">
-  <div class="wrap">
-    <span>YouTube and YouTube Music are trademarks of Google LLC.</span>
-    <nav>
-      <a href="/herdr-yt-music/">YT Music for Herdr</a>
-      <a href="/herdr-yt-music/terms.html">Terms</a>
-      <a href="/">All projects</a>
-    </nav>
-  </div>
-</footer>
-</body>
-</html>
+</Herdr>
