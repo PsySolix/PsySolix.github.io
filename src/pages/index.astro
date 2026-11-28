@@ -1,39 +1,47 @@
 ---
 import Base from '../layouts/Base.astro';
-import { projects } from '../data/projects';
+import { groupedItems } from '../data/catalog';
+
+const groups = groupedItems();
 ---
 
-<Base title="PsySolix" description="Open-source tools and extensions by PsySolix, a senior full-stack developer.">
+<Base
+  title="PsySolix"
+  description="Open-source tools, AI skills, and Herdr mods by PsySolix, a senior full-stack developer."
+>
   <section class="intro">
-    <h1>Open-source tools for the apps I use every day.</h1>
+    <h1>Open-source tools, AI skills, and mods for the apps I use every day.</h1>
     <p class="lead">
       Built by a senior full-stack developer with 12+ years of experience. Small, focused projects, shared so you can
       use them too.
     </p>
   </section>
 
-  <section aria-labelledby="projects">
-    <h2 class="label" id="projects">Projects</h2>
-    <ul class="projects">
-      {projects.map((p) => (
-        <li>
-          <a href={p.href}>
-            <span class="name">{p.name}</span>
-            <span class={`status ${p.status}`}>{p.status}</span>
-            <span class="desc">{p.description}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-    <p class="note">More on the way. Follow along on <a href="https://github.com/PsySolix">GitHub</a>.</p>
-  </section>
+  {groups.map((group) => (
+    <section class="group" aria-labelledby={group.kind}>
+      <h2 class="label" id={group.kind}>{group.heading}</h2>
+      <ul class="catalog">
+        {group.items.map((item) => (
+          <li>
+            <a href={item.href}>
+              <span class="name">{item.name}</span>
+              <span class={`status ${item.status}`}>{item.status}</span>
+              <span class="desc">{item.description}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <p class="note">More on the way. Follow along on <a href="https://github.com/PsySolix">GitHub</a>.</p>
 
   <section aria-labelledby="about">
     <h2 class="label" id="about">About</h2>
     <p>
       I've spent more than twelve years building web applications end to end, from the interface to the services and
-      infrastructure behind it. PsySolix is where my open-source work lives: tools I build for my own setup, documented
-      well enough that anyone can pick them up.
+      infrastructure behind it. PsySolix is where my open-source work lives: tools, skills, and mods I build for my own
+      setup, documented well enough that anyone can pick them up.
     </p>
   </section>
 </Base>
