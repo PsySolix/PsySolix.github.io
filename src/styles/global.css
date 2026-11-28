@@ -152,6 +152,7 @@ h1 {
   line-height: 1.15;
   letter-spacing: -0.03em;
   font-weight: 650;
+  text-wrap: balance;
 }
 
 .lead {
@@ -183,23 +184,30 @@ section {
   background: var(--rule);
 }
 
+/* Groups inside the catalog sit closer than top-level sections, so the
+   catalog reads as one list with headings rather than three blocks. */
+.catalog-group + .catalog-group {
+  margin-top: 36px;
+}
+
 section p {
   color: var(--muted);
 }
 
 .note {
+  margin-top: 18px;
   color: var(--dim);
   font-size: 0.92rem;
 }
 
-/* ---------- project list ---------- */
-.projects {
+/* ---------- catalog ---------- */
+.catalog {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.projects a {
+.catalog a {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 2px 16px;
@@ -210,15 +218,15 @@ section p {
   transition: background 0.15s;
 }
 
-.projects a:hover {
+.catalog a:hover {
   background: var(--hover);
 }
 
-.projects .name {
+.catalog .name {
   font-weight: 600;
 }
 
-.projects .desc {
+.catalog .desc {
   grid-column: 1;
   color: var(--muted);
   font-size: 0.94rem;
